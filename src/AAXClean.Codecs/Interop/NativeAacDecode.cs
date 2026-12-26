@@ -1,6 +1,5 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
 using Mpeg4Lib.Boxes;
-using System;
 using System.Runtime.InteropServices;
 
 namespace AAXClean.Codecs.Interop;
@@ -14,7 +13,7 @@ internal class NativeAacDecode : NativeDecode
 		ArgumentNullException.ThrowIfNull(esed, nameof(esed));
 		ArgumentNullException.ThrowIfNull(waveFormat, nameof(waveFormat));
 
-		var asc = esed.ES_Descriptor.DecoderConfig.AudioSpecificConfig.AscBlob;
+		byte[] asc = esed.ES_Descriptor.DecoderConfig.AudioSpecificConfig.AscBlob;
 		fixed (byte* pAsc = asc)
 		{
 			AacDecoderOptions options = new()

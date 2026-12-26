@@ -1,10 +1,9 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
-using System;
 using System.Runtime.InteropServices;
 
 namespace AAXClean.Codecs.Interop;
 
-internal unsafe abstract class NativeDecode : IDisposable
+internal abstract unsafe class NativeDecode : IDisposable
 {
 	protected abstract DecoderHandle Handle { get; }
 	protected const string libname = "aaxcleannative";

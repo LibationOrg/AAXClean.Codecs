@@ -1,5 +1,4 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
-using System;
 using System.Runtime.InteropServices;
 
 namespace AAXClean.Codecs.Interop;
@@ -55,8 +54,8 @@ internal unsafe class NativeAacEncode : IDisposable
 
 	public byte[] GetAudioSpecificConfig()
 	{
-		var ascSize = AacEncoder_GetExtraData(Handle, null, null);
-		var ascBuffer = new byte[ascSize];
+		int ascSize = AacEncoder_GetExtraData(Handle, null, null);
+		byte[] ascBuffer = new byte[ascSize];
 		fixed (byte* pAscBuffer = ascBuffer)
 		{
 			if (AacEncoder_GetExtraData(Handle, pAscBuffer, &ascSize) != 0)

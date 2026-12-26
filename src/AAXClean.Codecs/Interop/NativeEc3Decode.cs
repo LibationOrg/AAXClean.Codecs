@@ -1,6 +1,6 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
 using Mpeg4Lib.Boxes;
-using System;
+using Mpeg4Lib.Boxes.EC3SpecificBox;
 using System.Runtime.InteropServices;
 
 namespace AAXClean.Codecs.Interop;
@@ -13,7 +13,7 @@ internal unsafe class NativeEc3Decode : NativeDecode
 	{
 		ArgumentNullException.ThrowIfNull(dec3, nameof(dec3));
 		ArgumentNullException.ThrowIfNull(waveFormat, nameof(waveFormat));
-		var firstIndSubstream = dec3.IndependentSubstream[0];
+		Ec3IndependentSubstream firstIndSubstream = dec3.IndependentSubstream[0];
 
 		Ec3DecoderOptions options = new()
 		{

@@ -1,12 +1,10 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
 using AAXClean.Codecs.Interop;
 using AAXClean.FrameFilters;
-using System;
-using System.Collections.Generic;
 
 namespace AAXClean.Codecs;
 
-internal unsafe sealed class FfmpegAacEncoder : IDisposable
+internal sealed unsafe class FfmpegAacEncoder : IDisposable
 {
 	internal const string libname = FfmpegAacDecoder.libname;
 	public WaveFormat WaveFormat { get; }
@@ -28,7 +26,7 @@ internal unsafe sealed class FfmpegAacEncoder : IDisposable
 	public IEnumerable<FrameEntry> EncodeWave(WaveEntry input)
 	{
 		int startIndex = 0;
-		var frameSize = (int)input.SamplesInFrame;
+		int frameSize = (int)input.SamplesInFrame;
 
 		//It's possible that a frame may be larger than AAC_SAMPLES_PER_FRAME
 		//Send a maximum of AAC_SAMPLES_PER_FRAME at a time to the encoder.

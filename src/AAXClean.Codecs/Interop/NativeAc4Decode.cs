@@ -1,6 +1,5 @@
 ﻿using AAXClean.Codecs.FrameFilters.Audio;
 using Mpeg4Lib.Boxes;
-using System;
 using System.Runtime.InteropServices;
 
 namespace AAXClean.Codecs.Interop;

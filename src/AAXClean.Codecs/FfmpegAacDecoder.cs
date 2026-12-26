@@ -2,11 +2,11 @@
 using AAXClean.Codecs.Interop;
 using AAXClean.FrameFilters;
 using Mpeg4Lib.Boxes;
-using System;
+using Mpeg4Lib.Descriptors;
 
 namespace AAXClean.Codecs;
 
-internal unsafe sealed class FfmpegAacDecoder : IDisposable
+internal sealed unsafe class FfmpegAacDecoder : IDisposable
 {
 	internal const string libname = "aaxcleannative";
 	public WaveFormat WaveFormat { get; }
@@ -21,7 +21,7 @@ internal unsafe sealed class FfmpegAacDecoder : IDisposable
 	{
 		if (audioSampleEntry.Esds is EsdsBox esds)
 		{
-			var asc = esds.ES_Descriptor.DecoderConfig.AudioSpecificConfig;
+			AudioSpecificConfig asc = esds.ES_Descriptor.DecoderConfig.AudioSpecificConfig;
 			MaxSamplesToSkip = GetMaxNumberOfSamplesToSkip(esds);
 			WaveFormat = new WaveFormat((SampleRate)asc.SamplingFrequency, waveFormatEncoding, asc.ChannelConfiguration == 2);
 			AudioDecoder = new NativeAacDecode(esds, WaveFormat);
@@ -102,7 +102,7 @@ internal unsafe sealed class FfmpegAacDecoder : IDisposable
 			int receivedSamples;
 			fixed (byte* decodeBuff = decoded.Span)
 			{
-				receivedSamples = AudioDecoder.ReceiveDecodedFrame(decodeBuff, decodeBuff + decoded.Length / 2, requiredSamples);
+				receivedSamples = AudioDecoder.ReceiveDecodedFrame(decodeBuff, decodeBuff + (decoded.Length / 2), requiredSamples);
 			}
 
 			return new WaveEntry
@@ -141,7 +141,7 @@ internal unsafe sealed class FfmpegAacDecoder : IDisposable
 			int receivedSamples;
 			fixed (byte* decodeBuff = decoded.Span)
 			{
-				receivedSamples = AudioDecoder.DecodeFlush(decodeBuff, decodeBuff + decoded.Length / 2, requiredSamples);
+				receivedSamples = AudioDecoder.DecodeFlush(decodeBuff, decodeBuff + (decoded.Length / 2), requiredSamples);
 			}
 
 			return new WaveEntry

@@ -1,5 +1,4 @@
 ﻿using Mpeg4Lib;
-using System.IO;
 
 namespace AAXClean.Codecs;
 

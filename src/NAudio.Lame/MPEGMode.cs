@@ -1,22 +1,21 @@
-﻿namespace NAudio.Lame
+﻿namespace NAudio.Lame;
+
+/// <summary>MPEG channel mode</summary>
+public enum MPEGMode : uint
 {
-	/// <summary>MPEG channel mode</summary>
-	public enum MPEGMode : uint
-	{
-		/// <summary>Stereo</summary>
-		Stereo = 0,
+	/// <summary>Stereo</summary>
+	Stereo = 0,
 
-		/// <summary>Joint Stereo</summary>
-		JointStereo = 1,
+	/// <summary>Joint Stereo</summary>
+	JointStereo = 1,
 
-		/// <summary>Dual Channel Stereo, like Stereo only... different?</summary>
-		// LAME does not support this
-		//DualChannel = 2,
+	/// <summary>Dual Channel Stereo, like Stereo only... different?</summary>
+	// LAME does not support this
+	//DualChannel = 2,
 
-		/// <summary>Mono</summary>
-		Mono = 3,
+	/// <summary>Mono</summary>
+	Mono = 3,
 
-		/// <summary>Undefined</summary>
-		NotSet = 4
-	}
+	/// <summary>Undefined</summary>
+	NotSet = 4
 }

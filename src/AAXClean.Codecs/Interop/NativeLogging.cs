@@ -40,7 +40,7 @@ public static unsafe class NativeLogging
 	{
 		if (_messageLogged is not null)
 		{
-			var message = Encoding.UTF8.GetString(pMessage, messageSize - 1);
+			string message = Encoding.UTF8.GetString(pMessage, messageSize - 1);
 			_messageLogged((LogLevel)code, message);
 		}
 	}

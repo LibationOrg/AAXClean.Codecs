@@ -33,16 +33,15 @@
 //
 #endregion
 
-namespace LameDLLWrap
+namespace LameDLLWrap;
+
+/// <summary>Assembler optimizations</summary>
+public enum ASMOptimizations : uint
 {
-	/// <summary>Assembler optimizations</summary>
-	public enum ASMOptimizations : uint
-	{
-		/// <summary>Use MMX instructions</summary>
-		MMX = 1,
-		/// <summary>Use AMD 3DNow instructions</summary>
-		AMD_3DNow = 2,
-		/// <summary>Use SSE instructions</summary>
-		SSE = 3
-	}
+	/// <summary>Use MMX instructions</summary>
+	MMX = 1,
+	/// <summary>Use AMD 3DNow instructions</summary>
+	AMD_3DNow = 2,
+	/// <summary>Use SSE instructions</summary>
+	SSE = 3
 }

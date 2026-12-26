@@ -1,46 +1,43 @@
 ﻿using AAXClean.FrameFilters;
 using NAudio.Lame;
-using System.IO;
-using System.Threading.Tasks;
 
-namespace AAXClean.Codecs.FrameFilters.Audio
+namespace AAXClean.Codecs.FrameFilters.Audio;
+
+internal class WaveToMp3Filter : FrameFinalBase<WaveEntry>
 {
-	internal class WaveToMp3Filter : FrameFinalBase<WaveEntry>
+	public bool Closed { get; private set; }
+	protected override int InputBufferSize => 100;
+
+	private readonly LameMP3FileWriter lameMp3Encoder;
+	private readonly Stream OutputStream;
+
+	public WaveToMp3Filter(Stream mp3Output, WaveFormat waveFormat, LameConfig lameConfig)
 	{
-		public bool Closed { get; private set; }
-		protected override int InputBufferSize => 100;
+		OutputStream = mp3Output;
+		lameMp3Encoder = new LameMP3FileWriter(OutputStream, waveFormat, lameConfig);
+	}
 
-		private readonly LameMP3FileWriter lameMp3Encoder;
-		private readonly Stream OutputStream;
+	protected override async Task FlushAsync()
+	{
+		await lameMp3Encoder.FlushAsync();
+		lameMp3Encoder.Close();
+		OutputStream.Close();
+		Closed = true;
+	}
 
-		public WaveToMp3Filter(Stream mp3Output, WaveFormat waveFormat, LameConfig lameConfig)
+	protected override Task PerformFilteringAsync(WaveEntry input)
+	{
+		lameMp3Encoder.Write(input.FrameData.Span);
+		return Task.CompletedTask;
+	}
+
+	protected override void Dispose(bool disposing)
+	{
+		if (disposing && !Disposed)
 		{
-			OutputStream = mp3Output;
-			lameMp3Encoder = new LameMP3FileWriter(OutputStream, waveFormat, lameConfig);
+			lameMp3Encoder?.Close();
+			lameMp3Encoder?.Dispose();
 		}
-
-		protected override async Task FlushAsync()
-		{
-			await lameMp3Encoder.FlushAsync();
-			lameMp3Encoder.Close();
-			OutputStream.Close();
-			Closed = true;
-		}
-
-		protected override Task PerformFilteringAsync(WaveEntry input)
-		{
-			lameMp3Encoder.Write(input.FrameData.Span);
-			return Task.CompletedTask;
-		}
-
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && !Disposed)
-			{
-				lameMp3Encoder?.Close();
-				lameMp3Encoder?.Dispose();
-			}
-			base.Dispose(disposing);
-		}
+		base.Dispose(disposing);
 	}
 }
